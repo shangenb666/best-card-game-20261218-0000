@@ -1,0 +1,46 @@
+/* Tideledger page shell: the game itself is one 1280x720 canvas, letterboxed on a
+   deep-sea page. All gameplay drawing lives in render.js; this file only frames it.
+   Revised 2026-12-18: dark color-scheme, no tap highlight / text selection on canvas. */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #06121d;
+  overflow: hidden;
+  color-scheme: dark;
+}
+#wrap {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #123a52 0%, rgba(18, 58, 82, 0) 62%),
+    radial-gradient(900px 500px at 85% 112%, #0d2c3d 0%, rgba(13, 44, 61, 0) 60%),
+    #06121d;
+}
+#game {
+  /* Keep the 16:9 stage intact at any window size: width and height each cap the other. */
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+#game:focus-visible {
+  outline: 3px solid #ffd98a;
+  outline-offset: 4px;
+}
+/* Read aloud, never shown: the status line screen readers announce after each action.
+   clip-path does the hiding; the 1px box keeps it in the accessibility tree. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
