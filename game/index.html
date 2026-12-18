@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideledger — Harbour Cards · a card battler of tides, lanterns and ledgers</title>
+<meta name="description" content="72 priced cards in four suits, 18 harbour nodes, 12 captains whose intent you can read. Balance the ledger before the tide collects.">
+<meta name="theme-color" content="#0a2a42">
+<meta name="color-scheme" content="dark">
+<!-- Revised 2026-12-18: noscript note, aria-describedby wiring to the status line. -->
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="wrap">
+  <canvas id="game" width="1280" height="720" tabindex="0"
+    aria-label="Tideledger, a harbour card game. Click a card in your hand to play it, or press keys 1 to 5. Press E to end your turn. On the harbour chart, click a lit node to sail there. M toggles sound."
+    aria-describedby="status"></canvas>
+  <p id="status" role="status" aria-live="polite"></p>
+  <noscript><p style="color:#eaf6fb;font-family:sans-serif">Tideledger needs JavaScript: the whole harbour — 72 cards, 18 nodes, 12 captains — is drawn and ruled in code on one canvas.</p></noscript>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
